@@ -1,18 +1,10 @@
 import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css/bundle";
-import { Autoplay, EffectCoverflow } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 import "../Css/Packages.css";
-import styled from "styled-components";
-import { FaLocationDot } from "react-icons/fa6";
+import { FaArrowRight } from "react-icons/fa6";
 import { GoClockFill } from "react-icons/go";
-import { IoIosPricetags } from "react-icons/io";
-import { Link } from "react-router-dom";
-
-const Swiper2 = styled(Swiper)`
-  width: 98vw;
-`;
-const SwiperSlide2 = styled(SwiperSlide)``;
 
 const packages = [
   {
@@ -25,14 +17,14 @@ const packages = [
   {
     imgLink: "https://assets.codepen.io/3685267/timed-cards-4.jpg",
     name: "Yosemite National Park",
-    country: "Sierra Nevada, USA",
+    country: "USA",
     length: 6,
     price: "1,30,000",
   },
   {
     imgLink: "https://assets.codepen.io/3685267/timed-cards-5.jpg",
     name: "Los Lances",
-    country: "Tarifa, Spain",
+    country: "Spain",
     length: 4,
     price: "1,00,000",
   },
@@ -52,17 +44,17 @@ const packages = [
   },
   {
     imgLink:
-      "https://dr7f10k1l6bnm.cloudfront.net/wp-content/uploads/2023/04/forgotten-hero-who-brought-tawang-under-indian-union-to-be-honoured-1.jpg",
+      "https://assets.codepen.io/3685267/timed-cards-5.jpg",
     name: "Tawang",
-    country: "Arunachal Pradesh,India",
+    country: "India",
     length: 2,
     price: "40,000",
   },
   {
     imgLink:
-      "https://dr7f10k1l6bnm.cloudfront.net/wp-content/uploads/2023/04/48360800-1.jpg",
+      "https://assets.codepen.io/3685267/timed-cards-5.jpg",
     name: "Mawlynnong",
-    country: "Meghalaya,India",
+    country: "India",
     length: 2,
     price: "30,000",
   },
@@ -72,52 +64,76 @@ const Packages = () => {
   const [bgImage, setBgImage] = useState(
     "https://assets.codepen.io/3685267/timed-cards-2.jpg"
   );
+
   function handleSlideChange(swiper) {
-    const activeIndex = (swiper.activeIndex + 1) % 7;
-    const data = swiper.slides[activeIndex].dataset.link;
-    setBgImage(data);
-    console.log(bgImage);
+    const activeIndex = (swiper.realIndex) % packages.length;
+    setBgImage(packages[activeIndex].imgLink);
   }
 
   return (
-    <section id="packages">
-      <img src={bgImage} alt="" />
-      <div className="package-overlay"></div>
-      <Swiper2
-        effect={"coverflow"}
-        modules={[EffectCoverflow, Autoplay]}
-        autoplay={{ delay: 2000, pauseOnMouseEnter: true }}
-        loop={true}
-        speed={1000}
-        slidesPerView={3}
-        spaceBetween={60}
-        className="swiper2"
-        onSlideChange={handleSlideChange}
-      >
-        {packages.map((slide) => (
-          <SwiperSlide2 className="swiper-slide2" data-link={slide.imgLink}>
-            {/* <Link to="https://holidayz.makemytrip.com/holidays/india/package?id=59448&fromCity=New%20Delhi&pkgType=FIT&listingClassId=8&depDate=2024-10-24&searchDate=2024-10-24&glp=true&room=1%2C0%2C0%2C0%2C%2C%2C"> */}
-            <img
-              src={slide.imgLink}
-              alt="Loading...."
-              className="packages-background"
-            />
-            <div className="details">
-              <h3>{slide.name}</h3>
-              <p>
-                <FaLocationDot /> {slide.country}
-              </p>
-              <p>
-                <GoClockFill /> {slide.length} days
-              </p>
-              <p>
-                <IoIosPricetags /> {slide.price} INR
-              </p>
-            </div>
-            {/* </Link> */}
-          </SwiperSlide2>
-        ))}
-      </Swiper2>
+    <section id="packages" className="packages-section py-5 position-relative overflow-hidden">
+      <div
+        className="packages-bg"
+        style={{ backgroundImage: `url(${bgImage})` }}
+      ></div>
+      <div className="packages-overlay"></div>
+
+      <div className="container mb-5 text-center editorial-header-container position-relative z-index-2">
+        <span className="editorial-eyebrow d-block mb-3 text-white-50">CURATED SELECTION</span>
+        <h2 className="display-4 fw-bold text-white mb-4">Signature Journeys</h2>
+        <p className="mx-auto package-text-light" style={{ maxWidth: '600px' }}>
+          Explore our handpicked collection of extraordinary destinations. Each package is crafted to provide an unparalleled travel experience.
+        </p>
+      </div>
+
+      <div className="container-fluid px-0 position-relative z-index-2">
+        <Swiper
+          slidesPerView={"auto"}
+          spaceBetween={20}
+          loop={true}
+          autoplay={{ delay: 3500, disableOnInteraction: false }}
+          modules={[Autoplay, Pagination]}
+          pagination={{ clickable: true, dynamicBullets: true }}
+          onSlideChange={handleSlideChange}
+          className="packages-swiper pb-5 px-lg-4"
+          breakpoints={{
+            768: { spaceBetween: 30 }
+          }}
+        >
+          {packages.map((pkg, index) => (
+            <SwiperSlide key={index} className="py-4">
+              <div className="package-glass-card d-flex flex-column h-100">
+                <div className="package-img-wrapper position-relative overflow-hidden mb-3">
+                  <img
+                    src={pkg.imgLink}
+                    alt={pkg.name}
+                    className="package-img w-100 h-100 object-fit-cover"
+                    loading="lazy"
+                  />
+                  <div className="package-length-badge position-absolute bottom-0 start-0 m-2 px-3 py-1 rounded-pill small fw-medium d-flex align-items-center">
+                    <GoClockFill className="me-2" /> {pkg.length} Days
+                  </div>
+                </div>
+
+                <div className="package-details p-3 px-4 pt-2 d-flex flex-column flex-grow-1">
+                  <span className="editorial-eyebrow text-accent mb-2 d-block" style={{ fontSize: '0.75rem', letterSpacing: '2px' }}>{pkg.country}</span>
+                  <h4 className="fw-bold mb-3 package-title text-white">{pkg.name}</h4>
+
+                  <div className="d-flex justify-content-between align-items-end mt-auto pt-3 border-top border-light border-opacity-10">
+                    <div>
+                      <span className="text-white-50 small d-block mb-1" style={{ fontSize: '0.8rem' }}>Starting from</span>
+                      <span className="package-price fs-5 fw-bold text-white">₹ {pkg.price}</span>
+                    </div>
+                    <button className="btn btn-outline-light rounded-circle p-0 d-flex align-items-center justify-content-center" style={{ width: '38px', height: '38px' }}>
+                      <FaArrowRight />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
     </section>
   );
 };

@@ -1,65 +1,67 @@
 import React from "react";
-import { FaInstagram } from "react-icons/fa";
-import { FaFacebookF } from "react-icons/fa";
+import { FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa";
 import { BsTwitterX } from "react-icons/bs";
-import { FaYoutube } from "react-icons/fa";
 import { LiaCopyright } from "react-icons/lia";
 import "../Css/Footer.css";
 
 const Footer = () => {
   return (
-    <section id="footer">
-      <div className="follow">
-        <h3>Follow us on:</h3>
-        <button className="btn btn-link media-handle">
-          <FaInstagram className="media-logo" />
-        </button>
-        <button className="btn btn-link media-handle">
-          <FaFacebookF className="media-logo" />
-        </button>
-        <button className="btn btn-link media-handle">
-          <BsTwitterX className="media-logo" />
-        </button>
-        <button className="btn btn-link media-handle">
-          <FaYoutube className="media-logo" />
-        </button>
+    <footer id="footer" className="footer-section pt-5 pb-3">
+      <div className="container">
+        <div className="row gy-4 mb-5">
+          <div className="col-lg-4 col-md-6 follow">
+            <h4 className="text-dark fw-bold mb-4">Follow us on</h4>
+            <div className="d-flex gap-3">
+              <a href="#" className="social-icon d-flex align-items-center justify-content-center text-dark">
+                <FaInstagram />
+              </a>
+              <a href="#" className="social-icon d-flex align-items-center justify-content-center text-dark">
+                <FaFacebookF />
+              </a>
+              <a href="#" className="social-icon d-flex align-items-center justify-content-center text-dark">
+                <BsTwitterX />
+              </a>
+              <a href="#" className="social-icon d-flex align-items-center justify-content-center text-dark">
+                <FaYoutube />
+              </a>
+            </div>
+          </div>
+          
+          <div className="col-lg-4 col-md-6 important-links">
+            <h4 className="text-dark fw-bold mb-4">Important Links</h4>
+            <ul className="list-unstyled d-flex flex-column gap-2">
+              <li><a href="#" className="footer-link text-secondary text-decoration-none transition-hover-text">Terms and Conditions</a></li>
+              <li><a href="#" className="footer-link text-secondary text-decoration-none transition-hover-text">Privacy Policy</a></li>
+              <li><a href="#" className="footer-link text-secondary text-decoration-none transition-hover-text">Safety Tips</a></li>
+              <li><a href="#" className="footer-link text-secondary text-decoration-none transition-hover-text">News</a></li>
+            </ul>
+          </div>
+          
+          <div className="col-lg-4 col-md-12 subscribe">
+            <h4 className="text-dark fw-bold mb-4">Subscribe Us!</h4>
+            <p className="text-secondary mb-3">
+              Enter your email address to keep yourself updated about new
+              packages and tourist destinations.
+            </p>
+            <div className="d-flex gap-2">
+              <input type="email" className="form-control editorial-input" placeholder="Email address" />
+              <button className="btn btn-primary px-4">Submit</button>
+            </div>
+          </div>
+        </div>
+        
+        <hr className="border-secondary opacity-25 mb-4" />
+        
+        <div className="row text-center text-secondary small">
+          <div className="col-12">
+            <p className="mb-1 d-flex justify-content-center align-items-center gap-1">
+              <LiaCopyright /> 2000 Wanderers Pvt. Ltd.
+            </p>
+            <p className="mb-0">All Rights Reserved</p>
+          </div>
+        </div>
       </div>
-      <div className="important-links">
-        <h3>Important Links</h3>
-        <ul>
-          <li>
-            <button className="btn btn-link">Terms and Conditions</button>
-          </li>
-          <li>
-            <button className="btn btn-link">Privacy Policy</button>
-          </li>
-          <li>
-            <button className="btn btn-link">Safety Tips</button>
-          </li>
-          <li>
-            <button className="btn btn-link">News</button>
-          </li>
-        </ul>
-      </div>
-      <div className="subscribe">
-        <h3>Subscribe Us!</h3>
-        <p>
-          Enter your email address to keep yourself upadated about the new
-          packages and tourist destinations.
-        </p>
-        <input type="email" placeholder="Email address" />
-        <br />
-        <button className="btn btn-primary">Submit</button>
-      </div>
-      <hr />
-      <div className="copyrights">
-        <p>
-          <LiaCopyright />
-          2000 Wanderers Pvt. Ltd.
-        </p>
-        <p> All Rights Reserved</p>
-      </div>
-    </section>
+    </footer>
   );
 };
 

@@ -1,48 +1,106 @@
-#packages {
-  height: 100vh;
-  width: 98.8vw;
-  margin-top: 45px;
-  margin-bottom: 10px;
-  overflow: hidden;
-  position: relative;
-}
-
-.details {
+.packages-bg {
   position: absolute;
   top: 0;
-  color: white;
-  backdrop-filter: blur(5px);
-  background-color: rgba(0, 0, 0, 0.44);
+  left: 0;
+  width: 100%;
   height: 100%;
-  width: 100%;
-  padding: 20px;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.5s ease-in-out;
+  z-index: 0;
 }
 
-.swiper2 {
-  height: 35vh;
-  width: 98vw;
-  position: absolute;
-  bottom: 40px;
-}
-
-.swiper-slide2 {
-  overflow: hidden;
-  height: 38vh;
-  border-radius: 5px;
-}
-
-#packages img {
-  width: 100%;
-}
-
-.swiper-slide2 img {
-  width: 100%;
-}
-
-.package-overlay {
-  height: 100vh;
-  width: 100%;
+.packages-overlay {
   position: absolute;
   top: 0;
-  /* background-color: rgba(0, 0, 0, 0.307); */
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(30, 30, 30, 0.6); /* Dark translucent overlay to make glassmorphism pop */
+  z-index: 1;
+}
+
+.z-index-2 {
+  z-index: 2;
+}
+
+.editorial-header-container {
+  padding-bottom: 30px;
+}
+
+.package-glass-card {
+  background: rgba(20, 20, 20, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+.package-glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.package-img-wrapper {
+  height: 240px;
+}
+
+.package-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.package-glass-card:hover .package-img {
+  transform: scale(1.08);
+}
+
+.package-length-badge {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.package-title {
+  color: #ffffff !important;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.package-text-light {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.packages-swiper {
+  padding-top: 10px;
+  padding-bottom: 60px !important;
+}
+
+.swiper-slide {
+  width: 280px; /* Fixed width prevents stretching */
+  height: auto; 
+}
+
+@media (min-width: 768px) {
+  .swiper-slide {
+    width: 340px; /* Fixed width on desktop */
+  }
+}
+
+/* Make swiper pagination bullets white for contrast */
+.swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+.swiper-pagination-bullet-active {
+  background: #ffffff !important;
 }

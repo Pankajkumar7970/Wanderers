@@ -1,0 +1,155 @@
+:root {
+  /* Color Palette (Editorial / Earthy) */
+  --bg-primary: #FDFBF7; /* Warm luxurious off-white */
+  --bg-secondary: #F2E8CF; /* Soft beige */
+  --bg-tertiary: #EAE2D3; /* Slightly darker beige for borders/hover */
+  
+  --text-primary: #2C363F; /* Deep charcoal / dark grey-brown */
+  --text-secondary: #5C6770; /* Muted grey-brown */
+  --text-light: #8E98A0;
+  
+  --accent-color: #386641; /* Rich forest green */
+  --accent-hover: #bc4749; /* Deep terracotta/red as secondary hover accent, just an option */
+  --accent-light: #6A994E; /* Lighter green */
+
+  /* Shadows for a crisp, physical card look */
+  --shadow-sm: 0 2px 8px rgba(44, 54, 63, 0.05);
+  --shadow-md: 0 10px 30px rgba(44, 54, 63, 0.08);
+  --shadow-lg: 0 20px 40px rgba(44, 54, 63, 0.12);
+
+  /* Typography */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth !important;
+  scroll-padding-top: 80px; 
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+/* Theme Color Overrides (Overrides Bootstrap defaults) */
+.bg-primary {
+  background-color: var(--bg-primary) !important;
+}
+
+.bg-secondary {
+  background-color: var(--bg-secondary) !important;
+}
+
+.bg-tertiary {
+  background-color: var(--bg-tertiary) !important;
+}
+
+.text-accent {
+  color: var(--accent-color) !important;
+}
+
+/* Base Utility Classes */
+.editorial-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--bg-tertiary);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.4s ease;
+}
+
+.editorial-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-5px);
+}
+
+.btn-primary {
+  background-color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-body);
+  padding: 12px 30px;
+  border-radius: 4px; /* Slight rounding for a premium feel */
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  background-color: #2b4e32 !important; /* Darker green */
+  border-color: #2b4e32 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(56, 102, 65, 0.3);
+}
+
+.btn-outline-primary {
+  color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--accent-color) !important;
+  color: #FFFFFF !important;
+}
+
+section {
+  padding: 100px 0;
+}
+
+/* Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Global utility for images */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.editorial-input {
+  background-color: var(--bg-secondary) !important;
+  border: 1px solid var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  padding: 14px 20px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  font-family: var(--font-body);
+}
+
+.editorial-input:focus {
+  background-color: #FFFFFF !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 0 0.25rem rgba(56, 102, 65, 0.1) !important;
+}
+
+.editorial-input::placeholder {
+  color: var(--text-light);
+}
+
+.editorial-header-container {
+  padding-bottom: 30px;
+}

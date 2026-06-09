@@ -3,28 +3,6 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css/bundle";
 import { Autoplay, EffectCube } from "swiper/modules";
 import "../Css/Explore.css";
-import styled from "styled-components";
-
-const Swiper1 = styled(Swiper)`
-  width: 29vw;
-  height: 75vh;
-  background-position: center;
-  background-size: cover;
-  border-radius: 9px;
-  margin-top: 7vh;
-`;
-
-const SwiperSlide1 = styled(SwiperSlide)`
-  width: 29vw;
-  height: 75vh;
-  background-position: center;
-  background-size: cover;
-  border-radius: 9px;
-`;
-
-function handleButton() {
-  document.getElementById("packages").scrollIntoView("smooth");
-}
 
 const data = [
   {
@@ -47,7 +25,7 @@ const data = [
   },
   {
     imgLink:
-      "https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/49db1b5f-09f6-4433-be57-51687585600c",
+      "https://github.com/ecemgo/mini-samples-great-tricks/assets/13468728/d311d1de-7382-4c03-b083-5f7e88458158",
     heading: "Florence",
     text: "Discover the fascinating beauty of this historic city by strolling through the rich cultural tapestry that makes Florence a timeless destination.",
   },
@@ -55,42 +33,49 @@ const data = [
 
 const Explore = () => {
   return (
-    <section id="explore">
-      <div className="content">
-        <h2>Let's Travel The World Together!</h2>
-        <p>
-          Our tours are designed to transport you to the heart of the world's
-          most captivating destinations, creating memories that will last a
-          lifetime. You can uncover the hidden gems, iconic landmarks, and
-          unique cultural treasures that make each destination special.
-        </p>
-        <button className="btn btn-primary" onClick={handleButton}>
-          Explore Packages
-        </button>
+    <section id="explore" className="explore-section">
+      <div className="container">
+        <div className="row align-items-center">
+          <div className="col-lg-6 mb-5 mb-lg-0 explore-content pe-lg-5">
+            <h2 className="display-4 fw-bold mb-4">Let's Travel The World Together!</h2>
+            <p className="lead mb-5 text-secondary">
+              Our tours are designed to transport you to the heart of the world's
+              most captivating destinations, creating memories that will last a
+              lifetime. You can uncover the hidden gems, iconic landmarks, and
+              unique cultural treasures that make each destination special.
+            </p>
+            <a href="#packages" className="btn btn-outline-primary btn-lg editorial-btn">
+              Explore Packages
+            </a>
+          </div>
+          <div className="col-lg-4 mx-auto" style={{ flex: " 0 0 37.5%", maxWidth: "37.5%" }}>
+            <Swiper
+              effect={"cube"}
+              modules={[EffectCube, Autoplay]}
+              className="explore-swiper editorial-cube-shadow"
+              autoplay={{ delay: 3000 }}
+              cubeEffect={{
+                shadow: true,
+                slideShadows: true,
+                shadowOffset: 20,
+                shadowScale: 0.94,
+              }}
+              speed={1000}
+              loop={true}
+            >
+              {data.map((card, index) => (
+                <SwiperSlide key={index} className="explore-slide">
+                  <img src={card.imgLink} alt={card.heading} className="explore-img" loading="lazy" />
+                  <div className="explore-overlay bg-white rounded shadow-sm">
+                    <h3 className="fw-bold mb-2 text-dark">{card.heading}</h3>
+                    <p className="small text-secondary mb-0">{card.text}</p>
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
+        </div>
       </div>
-      <Swiper1
-        effect={"cube"}
-        modules={[EffectCube, Autoplay]}
-        className="mySwiper"
-        autoplay={{
-          delay: 2000,
-        }}
-        cubeEffect={{
-          shadow: false,
-        }}
-        speed={1000}
-        loop={true}
-      >
-        {data.map((card) => (
-          <SwiperSlide1>
-            <img src={card.imgLink} alt={card.heading} className="cubeImage" />
-            <div className="overlay-explore">
-              <h2>{card.heading}</h2>
-              <p>{card.text}</p>
-            </div>
-          </SwiperSlide1>
-        ))}
-      </Swiper1>
     </section>
   );
 };

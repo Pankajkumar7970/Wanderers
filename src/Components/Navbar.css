@@ -1,0 +1,48 @@
+.custom-navbar {
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--bg-tertiary);
+  padding: 15px 0;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.editorial-brand {
+  font-family: var(--font-heading);
+  letter-spacing: 3px;
+  font-size: 1.6rem;
+  color: var(--text-primary) !important;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary) !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-hover {
+  position: relative;
+  margin: 0 15px;
+  transition: color 0.3s ease;
+}
+
+.nav-hover:hover {
+  color: var(--accent-color) !important;
+}
+
+.nav-hover::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.nav-hover:hover::after {
+  width: 100%;
+}

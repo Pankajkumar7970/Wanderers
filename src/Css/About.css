@@ -1,76 +1,64 @@
-#about {
-  height: 30vh;
-  text-align: center;
-  margin: 8vh 5vw;
+.bg-secondary {
+  background-color: var(--bg-secondary);
 }
 
-#about > p {
-  font-size: 1.4rem;
-  text-align: justify;
-}
-
-#about > h2 {
-  font-size: 3rem;
-}
-
-#testimonials {
-  background: url("https://intravel.sdemo.site/wp-content/uploads/2016/09/background_parallax_01.jpg?id=1402");
-  height: 60vh;
-  background-attachment: fixed;
-  background-position: center;
-  background-size: cover;
-  position: relative;
-}
-
-.overlay-testimonials {
-  position: relative;
+.testimonials-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.4);
-  padding-top: 15vh;
-  padding-left: 50px;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-}
-.testimonial-card {
-  background-color: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(30px);
-  border-radius: 5px;
+  background-image: url('https://images.pexels.com/photos/8689516/pexels-photo-8689516.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  z-index: 0;
 }
 
-.profile-pic {
-  display: inline-block;
-  height: 3rem;
-  margin: 0 auto;
+.testimonials-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.15); /* Very subtle overlay so the original background image shines through completely */
+  z-index: 1;
 }
 
-.profile-pic-container {
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  margin-top: 10px;
+.z-index-2 {
+  z-index: 2;
 }
 
-.name {
-  line-height: 1px;
-  margin-top: 15px;
+.testimonial-light-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
-.review {
-  width: 350px;
-  margin: 0 auto;
-  padding: 10px;
+.testimonial-light-glass:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 }
 
-.testimonial-text {
-  width: 400px;
-  color: white;
-  margin-top: 10px;
+.bg-accent-soft {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--bg-tertiary);
 }
 
-.testimonial-text > h2 {
-  font-size: 3rem;
-  font-weight: 700;
+.tracking-wider {
+  letter-spacing: 2px;
 }
 
-.testimonial-text > p {
-  font-size: 1.5rem;
+.review-text {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.editorial-header-container {
+  padding-bottom: 30px;
 }

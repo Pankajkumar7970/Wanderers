@@ -1,33 +1,15 @@
 import React from "react";
-
-function handlePackage() {
-  document.getElementById("packages").scrollIntoView("smooth");
-}
-
-function handleHome() {
-  document.getElementById("home").scrollIntoView("smooth");
-}
-
-function handleAbout() {
-  document.getElementById("about").scrollIntoView("smooth");
-}
-
-function handleContact() {
-  document.getElementById("contact").scrollIntoView("smooth");
-}
+import "./Navbar.css";
 
 const Navbar = () => {
   return (
-    <nav className="navbar navbar-expand-lg bg-light fixed-top">
-      <div className="container-fluid">
-        <div>
-          <a className="navbar-brand" href="_">
-            Wanderers
-          </a>
-        </div>
-        <div></div>
+    <nav className="navbar navbar-expand-lg fixed-top custom-navbar">
+      <div className="container-fluid px-lg-5">
+        <a className="navbar-brand fw-bold text-dark editorial-brand" href="#home">
+          WANDERERS
+        </a>
         <button
-          className="navbar-toggler"
+          className="navbar-toggler border-0 shadow-none"
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarSupportedContent"
@@ -38,44 +20,27 @@ const Navbar = () => {
           <span className="navbar-toggler-icon"></span>
         </button>
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul className="navbar-nav me-auto mb-2 mb-lg-0">
+          <ul className="navbar-nav mx-auto mb-2 mb-lg-0">
             <li className="nav-item">
-              <a
-                className="nav-link"
-                aria-current="page"
-                href="#home"
-                onClick={handleHome}
-              >
-                Home
-              </a>
+              <a className="nav-link text-dark nav-hover" href="#home">Home</a>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#packages" onClick={handlePackage}>
-                Packages
-              </a>
-            </li>
-
-            <li className="nav-item">
-              <a className="nav-link" href="#about" onClick={handleAbout}>
-                About
-              </a>
+              <a className="nav-link text-dark nav-hover" href="#explore">Explore</a>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#contact" onClick={handleContact}>
-                Contact
-              </a>
+              <a className="nav-link text-dark nav-hover" href="#packages">Packages</a>
+            </li>
+            <li className="nav-item">
+              <a className="nav-link text-dark nav-hover" href="#about">About</a>
+            </li>
+            <li className="nav-item">
+              <a className="nav-link text-dark nav-hover" href="#contact">Contact</a>
             </li>
           </ul>
           <form className="d-flex ml-auto" role="search">
-            <input
-              className="form-control me-2"
-              type="search"
-              placeholder="Search"
-              aria-label="Search"
-            ></input>
-            <button className="btn btn-outline-success" type="submit">
-              Search
-            </button>
+            <a href="#packages" className="btn btn-outline-primary rounded-pill px-4">
+              Book Now
+            </a>
           </form>
         </div>
       </div>

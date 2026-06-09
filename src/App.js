@@ -1,22 +1,30 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import Header from "./Components/Header";
-import Explore from "./Components/Explore";
-import Packages from "./Components/Packages";
-import About from "./Components/About";
-import Footer from "./Components/Footer";
-import Contact from "./Components/Contact";
 
-// import Test from "./Components/Test";
+// Lazy loaded components for performance
+const Explore = lazy(() => import("./Components/Explore"));
+const Packages = lazy(() => import("./Components/Packages"));
+const About = lazy(() => import("./Components/About"));
+const Contact = lazy(() => import("./Components/Contact"));
+const Footer = lazy(() => import("./Components/Footer"));
+
+const LoadingFallback = () => (
+  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: 'var(--bg-primary)', color: 'var(--accent-color)', fontSize: '2rem' }}>
+    Loading...
+  </div>
+);
 
 const App = () => {
   return (
     <>
       <Header />
-      <Explore />
-      <Packages />
-      <About />
-      <Contact />
-      <Footer />
+      <Suspense fallback={<LoadingFallback />}>
+        <Explore />
+        <Packages />
+        <About />
+        <Contact />
+        <Footer />
+      </Suspense>
     </>
   );
 };
