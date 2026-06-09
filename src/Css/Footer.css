@@ -3,28 +3,34 @@
   border-top: 1px solid rgba(0, 0, 0, 0.05);
 }
 
+.footer-link {
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  color: var(--accent-color);
+}
+
 .social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 40px;
   height: 40px;
-  background: rgba(0, 0, 0, 0.05);
   border-radius: 50%;
-  font-size: 1.2rem;
+  background: #ffffff;
+  color: var(--text-primary);
   transition: all 0.3s ease;
-  text-decoration: none;
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .social-icon:hover {
   background: var(--accent-color);
+  color: #ffffff;
   transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
-}
-
-.transition-hover-text {
-  transition: color 0.3s ease;
-}
-
-.transition-hover-text:hover {
-  color: var(--accent-color) !important;
+  box-shadow: 0 5px 15px rgba(56, 102, 65, 0.3);
 }
 
 .glass-input {
