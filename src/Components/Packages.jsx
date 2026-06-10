@@ -91,6 +91,7 @@ const Packages = () => {
           slidesPerView={"auto"}
           spaceBetween={20}
           loop={true}
+          speed={2500}
           autoplay={{ delay: 3500, disableOnInteraction: false }}
           modules={[Autoplay, Pagination]}
           pagination={{ clickable: true, dynamicBullets: true }}

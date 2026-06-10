@@ -60,7 +60,7 @@ const Explore = () => {
                 shadowOffset: 20,
                 shadowScale: 0.94,
               }}
-              speed={1000}
+              speed={2500}
               loop={true}
             >
               {data.map((card, index) => (
